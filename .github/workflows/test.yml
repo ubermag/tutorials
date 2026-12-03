@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: '0 0 * * 1'  # run every Monday
+  workflow_dispatch:
+
+env:
+  PYTEST_ADDOPTS: "--color=yes"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+    - name: Initialisation
+      uses: actions/checkout@v7
+    - name: Set up pixi
+      uses: prefix-dev/setup-pixi@v0.11.3
+    # The first import of discretisedfield on Windows produces an stderr message
+    # that causes an output mismatch in the notebook tests. Import it once first.
+    - name: Import discretisedfield in python
+      run: pixi run python -c "import discretisedfield"
+      if: matrix.os == 'windows-latest'
+    - name: Test notebooks
+      run: pixi run test-notebooks

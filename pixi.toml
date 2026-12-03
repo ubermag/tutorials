@@ -1,0 +1,24 @@
+[workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[dependencies]
+python = "3.14.*"
+astropy = "*"
+oommf = "*"
+pytest = "*"
+nbval = "*"
+tinycss2 = "*"  # required indirectly for nbconvert, and missing because of astropy from conda-forge
+
+[pypi-dependencies]
+ubermagutil = { git = "https://github.com/ubermag/ubermagutil.git" }
+ubermagtable = { git = "https://github.com/ubermag/ubermagtable.git" }
+discretisedfield = { git = "https://github.com/ubermag/discretisedfield.git" }
+micromagneticmodel = { git = "https://github.com/ubermag/micromagneticmodel.git" }
+micromagneticdata = { git = "https://github.com/ubermag/micromagneticdata.git" }
+micromagnetictests = { git = "https://github.com/ubermag/micromagnetictests.git" }
+oommfc = { git = "https://github.com/ubermag/oommfc.git" }
+mag2exp = { git = "https://github.com/ubermag/mag2exp.git" }
+
+[tasks]
+test-notebooks = "python -m pytest -v --nbval --nbval-sanitize-with nbval.cfg demo.ipynb examples/*.ipynb getting-started/*.ipynb"
