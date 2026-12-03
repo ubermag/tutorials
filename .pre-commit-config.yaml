@@ -2,30 +2,23 @@ exclude: 'dev'
 
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v5.0.0
+  rev: v6.0.0
   hooks:
   - id: check-merge-conflict  # checks for files that contain merge conflict strings
   - id: check-toml  # checks toml files for parseable syntax
   - id: debug-statements  # checks for debugger imports and py37+ `breakpoint()` calls in python source
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.12.0
+  rev: v0.17.6
   hooks:
     # Run the linter.
-    - id: ruff
+    - id: ruff-check
       types_or: [python, pyi, jupyter]
-      args: 
+      args:
         - --fix
         - --exit-non-zero-on-fix
-        - --per-file-ignores
-        - getting-started/python-basics.ipynb:E999
-
+      exclude: getting-started/python-basics.ipynb
     # Run the formatter.
     - id: ruff-format
       types_or: [python, pyi, jupyter]
       exclude: getting-started/python-basics.ipynb
-
-# - repo: https://github.com/codespell-project/codespell
-#   rev: v2.1.0
-#   hooks:
-#   - id: codespell
