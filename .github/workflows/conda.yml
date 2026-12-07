@@ -28,13 +28,13 @@ jobs:
     - name: Set up pixi
       uses: prefix-dev/setup-pixi@v0.11.3
       with:
-        run-install: false
+        manifest-path: .github/conda/pixi.toml
 
     # The first import of discretisedfield on Windows produces an stderr message
     # that causes an output mismatch in the notebook tests. Import it once first.
     - name: Import discretisedfield in python
-      run: pixi exec -c conda-forge -s "python=3.14" -s astropy -s pip -s tinycss2 -s ubermag -s pytest -s nbval -- python -c "import discretisedfield"
+      run: pixi run --manifest-path .github/conda/pixi.toml python -c "import discretisedfield"
       if: matrix.os == 'windows-latest'
 
     - name: Test notebooks
-      run: pixi exec -c conda-forge -s "python=3.14" -s astropy -s pip -s tinycss2 -s ubermag -s pytest -s nbval -- python -m pytest -v --nbval --nbval-sanitize-with nbval.cfg demo.ipynb examples/*.ipynb getting-started/*.ipynb
+      run: pixi run --manifest-path .github/conda/pixi.toml python -m pytest -v --nbval --nbval-sanitize-with nbval.cfg demo.ipynb examples/*.ipynb getting-started/*.ipynb

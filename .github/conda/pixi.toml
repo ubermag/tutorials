@@ -1,0 +1,15 @@
+# Released conda-forge packages for the conda workflow; deliberately unlocked
+# so that each run tests the latest releases.
+[workspace]
+name = "tutorials-conda"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[dependencies]
+python = "3.14.*"
+# Floor: otherwise the solver may silently fall back to an ancient release.
+ubermag = ">=2026.12"
+# pip required for `!pip install astropy` in the units notebook
+pip = "*"
+pytest = "*"
+nbval = "*"
