@@ -4,6 +4,7 @@ platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 
 [dependencies]
 python = "3.14.*"
+jupyterlab = "*"
 astropy = "*"
 oommf = "*"
 pytest = "*"
